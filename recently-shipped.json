@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-25T03:57:09Z",
+  "generated": "2026-11-29T07:00:04Z",
   "items": [
     {
       "repo": "sonar",
@@ -8,12 +8,12 @@
       "week_start": "22 Nov 2026",
       "week_end": "29 Nov 2026",
       "version": "v1.1.0",
-      "summary": "Shipped v1.1.0 with 3 features, 2 fixes and 13 changes. Highlight: ARM server handoff: current server state, leave app moves to Brandon.",
-      "commits": 30,
+      "summary": "Shipped v1.1.0 with 4 features, 3 fixes and 15 changes. Highlight: Open links: GitHub PDFs and images go to the raw file (GitHub's file page can't show them on a phone).",
+      "commits": 34,
       "highlights": [
+        "Open links: GitHub PDFs and images go to the raw file (GitHub's file page can't show them on a phone)",
         "ARM server handoff: current server state, leave app moves to Brandon",
-        "Add instaloader==4.16 (pinned) for the Instagram source",
-        "Dashboard: send plain-http visitors to https, add HSTS"
+        "Add instaloader==4.16 (pinned) for the Instagram source"
       ]
     },
     {
