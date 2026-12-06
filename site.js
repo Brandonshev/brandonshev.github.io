@@ -1,5 +1,5 @@
-// Showoff v3.13.0
-const VERSION = "3.13.0";
+// Showoff v3.14.0
+const VERSION = "3.14.0";
 
 /* ---------- Data ---------- */
 // One line per filter: label, and the short note shown in the About panel
@@ -54,11 +54,11 @@ const projects = [
   { id: "eyemouse", added: "2026-11-07T02:39:33Z", cat: "tools", name: "Eye Mouse", board: "EYE MOUSE", stack: "Python · OpenCV", desc: "An adaptation of rxhtt’s Eye-To-Mouse for moving the cursor with your gaze, with blink and dwell gestures." },
   { id: "skills", added: "2026-11-07T13:21:44Z", cat: "tools", name: "Claude Skills", board: "SKILLS", stack: "Agent skills", desc: "Three skills I’ve made for Claude. NESA Study Notes turns a syllabus into study notes, Saves to Notion sorts saved videos into Notion, and Watch Video lets an AI watch a video link through its caption, transcript and frames." },
   { id: "streamclips", added: "2026-10-04T16:43:52Z", cat: "tools", name: "StreamClips", board: "STREAMCLIPS", stack: "Python", desc: "A workflow for preparing authorised creator clips, with versioned releases." },
-  { id: "codedrop", added: "2026-11-21T09:54:59Z", live: { url: "https://brandonshev.github.io/codedrop/", label: "Open CodeDrop" }, cat: "web", name: "CodeDrop", board: "CODEDROP", stack: "HTML · Python", desc: "Paste text on one computer, copy it on another. One password unlocks it, and the text is encrypted in the browser before it leaves the device, so my small storage server never sees it." },
+  { id: "codedrop", added: "2026-11-21T09:54:59Z", live: { url: "https://brandonshev.github.io/codedrop/", label: "Open CodeDrop" }, cat: "web", name: "CodeDrop", board: "CODEDROP", stack: "HTML · Python", desc: "Paste text on one computer, copy it on another. Each password opens its own box, and a master password can see and clear them all. Text is encrypted in the browser before it leaves the device, so my small storage server never sees it." },
   { id: "essayrecall", added: "2026-11-20T13:22:12Z", cat: "web", name: "Harwood Essay Recall", board: "ESSAY RECALL", stack: "HTML · Claude", desc: "A phone memoriser for my HSC Common Module essay. The essay is split into 15 blocks, and I recall each one by typing, speaking or photographing my handwriting. Every attempt is marked word for word." },
   { id: "switchboardmobile", added: "2026-11-17T11:57:46Z", cat: "ios", name: "Switchboard Mobile", board: "SWITCHBOARD", stack: "SwiftUI · iOS", desc: "Switchboard on iPhone: what needs my input, what’s running, what’s unopened and the usage limits for every AI tool I use. It runs entirely on the phone and never talks to my Macs." },
   { id: "brickreel", added: "2026-11-21T02:07:33Z", cat: "tools", name: "Brickreel", board: "BRICKREEL", stack: "Python · Blender", desc: "Turns one line of idea into a blocky “In this town…” story series for TikTok, Shorts and Reels. Claude writes the parts, Blender builds the characters and world in code, and each part gets voices, word-by-word captions, sound and music." },
-  { id: "lookout", added: "2026-11-22T07:38:16Z", cat: "tools", name: "Lookout", board: "LOOKOUT", stack: "Python · Oracle Cloud", desc: "Runs 24/7 on my server spotting short-video formats that are blowing up and cheap to copy. It finds the channels behind this week’s top Shorts, scores every video against its channel’s normal, takes in Sonar’s trends, and pings my phone when a format takes off. It has its own tab on Sonar’s dashboard, and posting is switched off for now." },
+  { id: "lookout", added: "2026-11-22T07:38:16Z", cat: "tools", name: "Lookout", board: "LOOKOUT", stack: "Python · Oracle Cloud", desc: "Runs 24/7 on my server spotting short-video formats that are blowing up and cheap to copy. It finds the channels behind this week’s top Shorts, scores every video against its channel’s normal, knows the formats that copy well (“In this world”, Italian brainrot, 30 days of…), takes in Sonar’s trends and Tally’s best hooks, and pings my phone when a format takes off. It has its own tab on Sonar’s dashboard, and posting is switched off for now." },
   { id: "flickboard", added: "2026-11-22T10:14:56Z", cat: "mac", name: "Flickboard", board: "FLICKBOARD", stack: "Swift · macOS", desc: "A 3D fingerboard that lives on the Mac wallpaper. One shortcut turns the trackpad into the board: two fingers roll it, a flick is a trick, and window edges are rails to grind. Combos earn coins for 84 decks, grips and wheels." },
   { id: "brim", added: "2026-11-22T11:05:19Z", cat: "mac", name: "Brim", board: "BRIM", stack: "Swift · macOS", desc: "Turns the trackpad edges into sliders. Slide up the right edge for volume and the left for brightness, swipe the bottom edge to skip tracks, and double-tap a top corner to open an app you pick. Hold Fn on the brightness edge for the keyboard backlight." },
   { id: "sonar", added: "2026-11-24T13:21:02Z", source: "sonar", live: { url: "https://sonar.postline.dpdns.org/", label: "Open Sonar", note: "Sign-in required" }, cat: "tools", name: "Sonar", board: "SONAR", stack: "Python · Oracle Cloud", desc: "A trend radar that spots fast-climbing repos, products, videos, hashtags, searches and companies before everyone else. It snapshots a dozen sources, scores how much faster than usual each thing is growing, and pings my phone when something takes off, plus a daily digest email." },
@@ -67,6 +67,14 @@ const projects = [
   { id: "lull", added: "2026-11-24T15:05:00Z", cat: "ios", name: "Lull", board: "LULL", stack: "SwiftUI · WidgetKit", desc: "Tells you the best time to order food delivery. It scores every 15 minutes of the day from the weather, rushes and public holidays, learns from how long your orders actually took, and has a widget for the best window." },
   { id: "dockyard", added: "2026-11-25T03:37:19Z", live: { url: "https://dockyard.postline.dpdns.org/", label: "Open Dockyard", note: "Sign-in required" }, cat: "tools", name: "Dockyard", board: "DOCKYARD", stack: "FastAPI · SwiftUI", desc: "One dashboard for all my apps: the version, last commit and CI status of every repo, uptime checks on everything I host, and a weekly changelog of what shipped. A crane in the Mac menu bar gets a dot when something breaks, and it writes the Recently shipped list on this site." },
   { id: "tally", added: "2026-11-25T03:43:56Z", live: { url: "https://tally.postline.dpdns.org/", label: "Open Tally", note: "Sign-in required" }, cat: "tools", name: "Tally", board: "TALLY", stack: "FastAPI · SQLite", desc: "A stats hub for my theme pages. Every post is snapshotted at 1 hour, 24 hours, 3 days and a week, scored against its own account’s normal and tagged with its hook style, then it suggests the hook to try next. Reads YouTube now, with Instagram and TikTok to follow." },
+  { id: "lastlight", added: "2026-12-05T02:30:00Z", source: "last-light", cat: "mac", name: "Last Light", board: "LAST LIGHT", stack: "Godot 4 · Mac and Windows", desc: "A 3D online co-op game for two, made for an AI game jam against a mate. The sun is overheating and the seas are rising, so you fly to other worlds, harvest them and build a shield around the sun before Earth drowns." },
+  { id: "bolt", added: "2026-12-05T00:57:00Z", cat: "mac", name: "Bolt", board: "BOLT", stack: "Swift · on-device speech", desc: "Voice control for my Mac. Hold a key, say what you want, let go: it opens apps, clicks buttons by name, types and runs Shortcuts, and hands longer jobs to Claude. Speech is transcribed on the Mac, and anything that sends, deletes or pays waits for my “yes”." },
+  { id: "minecraft", added: "2026-12-04T06:50:00Z", cat: "tools", name: "Minecraft Server", board: "MINECRAFT", stack: "Paper · Oracle Cloud", desc: "A whitelisted Minecraft server on my free Oracle server that Java and Bedrock players can both join. One setup script installs everything, restarts it if it crashes, and takes a nightly backup that keeps the last 7." },
+  { id: "clipqueue", added: "2026-11-29T12:46:00Z", cat: "tools", name: "ClipQueue", board: "CLIPQUEUE", stack: "Python · Oracle Cloud", desc: "Posts finished clips to TikTok on a schedule that ramps up slowly, 2 a day for the first week and then 4, spread across the day. It collects each published link for the clipping campaign. The clip maker that feeds it, ClipForge, is still being built." },
+  { id: "rollcall", added: "2026-11-28T14:32:00Z", live: { url: "https://rollcall.postline.dpdns.org/", label: "Open Rollcall", note: "PIN required" }, cat: "web", name: "Rollcall", board: "ROLLCALL", stack: "Python · Instagram API", desc: "Keeps tabs on many Instagram accounts at once: time since the last post (green, amber, red), posts today, followers, and whether an account has disappeared. One Python file with no installs, checking each account gently every 20 minutes." },
+  { id: "f6focus", added: "2026-11-28T12:32:00Z", cat: "mac", name: "F6 Focus", board: "F6 FOCUS", stack: "Swift · macOS", desc: "Makes the MacBook’s moon key run any Shortcut, like turning on a specific Focus, instead of plain Do Not Disturb. It takes about 0.2 seconds instead of 3, needs no special permissions, and also gives Fn+F1/F2 the keyboard backlight." },
+  { id: "learningskills", added: "2026-11-27T08:30:00Z", cat: "tools", name: "Learning Skills", board: "LEARNING", stack: "Claude skills", desc: "Four tutoring skills for Claude: learn a whole unit to mastery, cram for one exam from its notification, tutor across a whole term while tracking each topic, or do that and plan the study sessions into Todoist." },
+  { id: "brazilbinge", added: "2026-11-26T08:37:00Z", live: { url: "https://brandonshev.github.io/brazil-binge/", label: "Open Brazil Binge" }, cat: "web", name: "Brazil Binge", board: "BRAZIL", stack: "HTML · free AI models", desc: "Earn YouTube time by answering HSC Economics questions on my Brazil case study: 45 seconds for a good written answer, 20 for multiple choice, nothing for a wrong one. Written answers are marked by a chain of free AI models." },
 ];
 
 const games = [
@@ -559,6 +567,115 @@ const demos = {
       T.after(3900, () => hk[1].classList.add("best"));
     };
     run(); T.every(6800, run);
+  },
+
+  lastlight(s, T) {
+    s.innerHTML = `<div class="d-light"><i class="ll-sun" id="ll-sun"></i><svg class="ll-shield" viewBox="0 0 120 120" aria-hidden="true"><circle id="ll-ring" cx="60" cy="60" r="52"/></svg>
+      <i class="ll-planet p1"></i><i class="ll-planet p2"></i><i class="ll-sea" id="ll-sea"></i>
+      <div class="ll-hud mono"><span id="ll-pct">Shield 0%</span><span id="ll-sea-t">Sea +0.0 m</span></div></div>`;
+    const ring = $("#ll-ring", s), pct = $("#ll-pct", s), sea = $("#ll-sea", s), seaT = $("#ll-sea-t", s), L = 2 * Math.PI * 52;
+    ring.style.strokeDasharray = L;
+    const run = () => {
+      let p = 0, h = 0; ring.style.strokeDashoffset = L; sea.style.height = "8%";
+      T.frame(() => {
+        p = Math.min(p + 0.18, 100); h = Math.min(h + 0.012, 1.4);
+        ring.style.strokeDashoffset = L * (1 - p / 100); pct.textContent = `Shield ${p.toFixed(0)}%`;
+        sea.style.height = 8 + h * 10 + "%"; seaT.textContent = `Sea +${h.toFixed(1)} m`;
+      });
+    };
+    run(); T.every(9500, run);
+  },
+
+  bolt(s, T) {
+    const cmds = [["open Safari and go to my GitHub", "Opened Safari · github.com/Brandonshev"], ["turn off sonar", "Ran Shortcut “Turn off Sonar”"], ["reply to this email saying I'll be late", "Claude drafted a reply · waiting for your yes"]];
+    s.innerHTML = `<div class="d-bolt"><div class="bo-notch"></div><div class="bo-card" id="bo-card"><span class="mono bo-k" id="bo-k">Hold ⌥</span><b id="bo-said"></b><span class="bo-done" id="bo-done"></span></div></div>`;
+    const card = $("#bo-card", s), k = $("#bo-k", s), said = $("#bo-said", s), done = $("#bo-done", s);
+    let n = 0;
+    const run = () => {
+      const [c, r] = cmds[n++ % cmds.length];
+      card.classList.add("show"); said.textContent = ""; done.textContent = ""; k.textContent = "listening…";
+      c.split(" ").forEach((w, i) => T.after(200 + i * 160, () => (said.textContent += (i ? " " : "") + w)));
+      const t = 300 + c.split(" ").length * 160;
+      T.after(t, () => (k.textContent = "on this Mac · 0.3 s"));
+      T.after(t + 500, () => (done.textContent = r));
+      T.after(t + 2600, () => card.classList.remove("show"));
+    };
+    run(); T.every(5200, run);
+  },
+
+  minecraft(s, T) {
+    const lines = [["Java", "Steve joined the game"], ["Bedrock", ".Alex joined via Geyser"], ["Server", "TPS 20.0 · 2 online"], ["04:00", "Backup saved · keeping 7"]];
+    s.innerHTML = `<div class="d-mc"><div class="mc-grass"></div><div class="mc-log mono" id="mc-log"></div></div>`;
+    const log = $("#mc-log", s);
+    const run = () => {
+      log.innerHTML = "";
+      lines.forEach(([a, b], i) => T.after(400 + i * 900, () => log.insertAdjacentHTML("beforeend", `<div><span>[${a}]</span> ${b}</div>`)));
+    };
+    run(); T.every(5600, run);
+  },
+
+  clipqueue(s, T) {
+    const slots = ["9:12", "12:40", "16:05", "19:31"];
+    s.innerHTML = `<div class="d-cq"><div class="cq-q"><span class="mono cq-h">pending</span><div id="cq-pend"></div></div><div class="cq-day"><span class="mono cq-h">today · day 9 → 4 posts</span>${slots.map((t) => `<div class="cq-slot"><span class="mono">${t}</span><i></i></div>`).join("")}<span class="mono cq-sub" id="cq-sub"></span></div></div>`;
+    const pend = $("#cq-pend", s), sl = [...s.querySelectorAll(".cq-slot")], sub = $("#cq-sub", s);
+    const run = () => {
+      pend.innerHTML = Array.from({ length: 5 }, (_, i) => `<i class="cq-clip">clip ${i + 1}</i>`).join(""); sl.forEach((x) => x.classList.remove("done")); sub.textContent = "";
+      sl.forEach((x, i) => T.after(700 + i * 900, () => { x.classList.add("done"); const c = pend.firstElementChild; if (c) c.remove(); sub.textContent = `to_submit.txt · ${i + 1} links`; }));
+    };
+    run(); T.every(6000, run);
+  },
+
+  rollcall(s, T) {
+    const accts = [["@paintedhistory", 1.2, 3], ["@humanmanual", 5.5, 2], ["@cozybuilds", 19, 1], ["@lostfutures", 30, 0], ["@oldaccount", -1, 0]];
+    s.innerHTML = `<div class="d-roll">${accts.map(([a]) => `<div class="rc-row"><span>${a}</span><span class="mono rc-t"></span><span class="mono rc-n"></span><i class="rc-dot"></i></div>`).join("")}</div>`;
+    const rows = [...s.querySelectorAll(".rc-row")];
+    const run = () => {
+      rows.forEach((r) => { $(".rc-t", r).textContent = "checking…"; $(".rc-n", r).textContent = ""; $(".rc-dot", r).className = "rc-dot"; });
+      accts.forEach(([, h, n], i) => T.after(500 + i * 600, () => {
+        const r = rows[i];
+        if (h < 0) { $(".rc-t", r).textContent = "not found"; $(".rc-dot", r).className = "rc-dot gone"; return; }
+        $(".rc-t", r).textContent = h < 1 ? "just now" : h < 24 ? `${h}h ago` : `${Math.round(h / 24)}d ago`;
+        $(".rc-n", r).textContent = `${n} today`;
+        $(".rc-dot", r).className = "rc-dot " + (h < 6 ? "g" : h < 24 ? "a" : "r");
+      }));
+    };
+    run(); T.every(6200, run);
+  },
+
+  f6focus(s, T) {
+    s.innerHTML = `<div class="d-f6"><div class="f6-keys">${["F4", "F5", "F6", "F7"].map((k) => `<i class="f6-key${k === "F6" ? " me" : ""}">${k === "F6" ? "☾" : k}</i>`).join("")}</div><div class="f6-out"><span class="mono" id="f6-a"></span><b id="f6-b"></b></div></div>`;
+    const key = $(".f6-key.me", s), a = $("#f6-a", s), b = $("#f6-b", s);
+    const run = () => {
+      a.textContent = "Do Not Disturb"; b.textContent = ""; key.classList.remove("down");
+      T.after(900, () => { key.classList.add("down"); a.textContent = "F6 → Shortcut “Study Focus”"; });
+      T.after(1100, () => key.classList.remove("down"));
+      T.after(1350, () => (b.textContent = "Study Focus on · 0.2 s"));
+    };
+    run(); T.every(4800, run);
+  },
+
+  learningskills(s, T) {
+    const sk = [["/complete-learning-mastery", "teach it all, then test to mastery"], ["/exam-learning", "one exam, fast-track groups"], ["/term-learning", "a whole term, topic by topic"], ["/term-learning-todoist", "…and plan it into Todoist"]];
+    s.innerHTML = `<div class="d-skills">${sk.map(([n, d]) => `<div class="sk-row"><span class="mono">${n}</span><em>${d}</em></div>`).join("")}<div class="sk-bar"><span class="mono">Group 4 of 11 · mastered</span><span class="sk-track"><i id="sk-i"></i></span></div></div>`;
+    const rows = [...s.querySelectorAll(".sk-row")], bar = $("#sk-i", s);
+    const run = () => {
+      rows.forEach((r) => r.classList.remove("on")); bar.style.width = "0%";
+      rows.forEach((r, i) => T.after(300 + i * 700, () => { rows.forEach((x) => x.classList.remove("on")); r.classList.add("on"); }));
+      T.after(3300, () => (bar.style.width = "36%"));
+    };
+    run(); T.every(5600, run);
+  },
+
+  brazilbinge(s, T) {
+    s.innerHTML = `<div class="d-bb"><div class="bb-vid"><i class="bb-play">▶</i><span class="mono bb-time" id="bb-time">0:00 left</span></div><div class="bb-q"><span class="mono bb-k">Short answer · +45 s</span><b>Explain one effect of Brazil’s high interest rates on its economy.</b><span class="bb-a" id="bb-a"></span><span class="mono bb-m" id="bb-m"></span></div></div>`;
+    const time = $("#bb-time", s), a = $("#bb-a", s), m = $("#bb-m", s), vid = $(".bb-vid", s);
+    const ans = "High rates raise borrowing costs, so investment falls and growth slows.";
+    const run = () => {
+      a.textContent = ""; m.textContent = ""; m.className = "mono bb-m"; time.textContent = "0:00 left"; vid.classList.remove("on");
+      ans.split(" ").forEach((w, i) => T.after(200 + i * 110, () => (a.textContent += (i ? " " : "") + w)));
+      T.after(1800, () => { m.textContent = "Correct · +0:45"; m.className = "mono bb-m ok"; time.textContent = "0:45 left"; vid.classList.add("on"); });
+    };
+    run(); T.every(5400, run);
   },
 
   whopclipper(s, T) {
