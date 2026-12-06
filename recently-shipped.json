@@ -1,6 +1,45 @@
 {
-  "generated": "2026-11-29T07:00:04Z",
+  "generated": "2026-12-06T07:00:03Z",
   "items": [
+    {
+      "repo": "last-light",
+      "url": "https://github.com/Brandonshev/last-light",
+      "week": "2026-W49",
+      "week_start": "29 Nov 2026",
+      "week_end": "6 Dec 2026",
+      "version": "v1.2.1",
+      "summary": "Shipped v1.2.1 with 3 features, 1 docs change and 2 changes. Highlight: Add downloadable Mac build (v1.1.0-rc4).",
+      "commits": 23,
+      "highlights": [
+        "Add downloadable Mac build (v1.1.0-rc4)",
+        "Debug builds: F11 auto-holds E so one person can test launches with two windows",
+        "Add .gitattributes"
+      ]
+    },
+    {
+      "repo": "sonar",
+      "url": "https://github.com/Brandonshev/sonar",
+      "week": "2026-W49",
+      "week_start": "29 Nov 2026",
+      "week_end": "6 Dec 2026",
+      "version": null,
+      "summary": "1 feature and 3 changes. Highlight: Add scripts/deploy-from-mac.sh.",
+      "commits": 4,
+      "highlights": [
+        "Add scripts/deploy-from-mac.sh"
+      ]
+    },
+    {
+      "repo": "codedrop",
+      "url": "https://github.com/Brandonshev/codedrop",
+      "week": "2026-W49",
+      "week_start": "29 Nov 2026",
+      "week_end": "6 Dec 2026",
+      "version": "v5.0.0",
+      "summary": "Shipped v5.0.0.",
+      "commits": 3,
+      "highlights": []
+    },
     {
       "repo": "sonar",
       "url": "https://github.com/Brandonshev/sonar",
@@ -39,17 +78,6 @@
       "highlights": [
         "Add HANDOFF.md: how to build an app in this style"
       ]
-    },
-    {
-      "repo": "hsc-essay-engine",
-      "url": "https://github.com/Brandonshev/hsc-essay-engine",
-      "week": "2026-W45",
-      "week_start": "1 Nov 2026",
-      "week_end": "8 Nov 2026",
-      "version": "v2.0.0",
-      "summary": "Shipped v2.0.0 with 1 change.",
-      "commits": 2,
-      "highlights": []
     }
   ]
 }
