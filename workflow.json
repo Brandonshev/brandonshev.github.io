@@ -1,0 +1,14 @@
+{
+  "id": "brandonshev-github-io",
+  "name": "brandonshev.github.io",
+  "kind": "app",
+  "runsOn": "github-pages",
+  "repo": "Brandonshev/brandonshev.github.io",
+  "emits": [],
+  "listens": [],
+  "settings": {
+    "type": "object",
+    "properties": {}
+  },
+  "risk": {}
+}
