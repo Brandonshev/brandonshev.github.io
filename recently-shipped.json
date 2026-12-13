@@ -1,6 +1,71 @@
 {
-  "generated": "2026-12-06T07:00:03Z",
+  "generated": "2026-12-13T07:00:07Z",
   "items": [
+    {
+      "repo": "codedrop",
+      "url": "https://github.com/Brandonshev/codedrop",
+      "week": "2026-W50",
+      "week_start": "6 Dec 2026",
+      "week_end": "13 Dec 2026",
+      "version": "v5.1.0",
+      "summary": "Shipped v5.1.0 with 1 feature. Highlight: Add workflow.json (Patchbay + Brain).",
+      "commits": 2,
+      "highlights": [
+        "Add workflow.json (Patchbay + Brain)"
+      ]
+    },
+    {
+      "repo": "hsc-essay-engine",
+      "url": "https://github.com/Brandonshev/hsc-essay-engine",
+      "week": "2026-W50",
+      "week_start": "6 Dec 2026",
+      "week_end": "13 Dec 2026",
+      "version": null,
+      "summary": "1 feature. Highlight: Add workflow.json (Patchbay + Brain).",
+      "commits": 1,
+      "highlights": [
+        "Add workflow.json (Patchbay + Brain)"
+      ]
+    },
+    {
+      "repo": "last-light",
+      "url": "https://github.com/Brandonshev/last-light",
+      "week": "2026-W50",
+      "week_start": "6 Dec 2026",
+      "week_end": "13 Dec 2026",
+      "version": null,
+      "summary": "1 feature. Highlight: Add workflow.json (Patchbay + Brain).",
+      "commits": 1,
+      "highlights": [
+        "Add workflow.json (Patchbay + Brain)"
+      ]
+    },
+    {
+      "repo": "scout",
+      "url": "https://github.com/Brandonshev/scout",
+      "week": "2026-W50",
+      "week_start": "6 Dec 2026",
+      "week_end": "13 Dec 2026",
+      "version": null,
+      "summary": "1 feature. Highlight: Add workflow.json (Patchbay + Brain).",
+      "commits": 1,
+      "highlights": [
+        "Add workflow.json (Patchbay + Brain)"
+      ]
+    },
+    {
+      "repo": "sonar",
+      "url": "https://github.com/Brandonshev/sonar",
+      "week": "2026-W50",
+      "week_start": "6 Dec 2026",
+      "week_end": "13 Dec 2026",
+      "version": null,
+      "summary": "1 feature. Highlight: Add workflow.json (Patchbay + Brain).",
+      "commits": 1,
+      "highlights": [
+        "Add workflow.json (Patchbay + Brain)"
+      ]
+    },
     {
       "repo": "last-light",
       "url": "https://github.com/Brandonshev/last-light",
@@ -65,19 +130,6 @@
       "summary": "Shipped v2.0.0.",
       "commits": 2,
       "highlights": []
-    },
-    {
-      "repo": "hsc-essay-engine",
-      "url": "https://github.com/Brandonshev/hsc-essay-engine",
-      "week": "2026-W46",
-      "week_start": "8 Nov 2026",
-      "week_end": "15 Nov 2026",
-      "version": "v2.1.0",
-      "summary": "Shipped v2.1.0 with 1 feature. Highlight: Add HANDOFF.md: how to build an app in this style.",
-      "commits": 2,
-      "highlights": [
-        "Add HANDOFF.md: how to build an app in this style"
-      ]
     }
   ]
 }
