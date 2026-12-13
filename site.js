@@ -1,5 +1,5 @@
-// Showoff v3.14.0
-const VERSION = "3.14.0";
+// Showoff v3.15.0
+const VERSION = "3.15.0";
 
 /* ---------- Data ---------- */
 // One line per filter: label, and the short note shown in the About panel
@@ -29,10 +29,10 @@ const projects = [
   { id: "switchboard", added: "2026-11-07T02:37:50Z", cat: "mac", name: "Switchboard", board: "SWITCHBOARD", stack: "Swift · macOS", desc: "A dashboard and menu bar app for tracking activity and usage across AI tools." },
   { id: "promptshelf", added: "2026-11-07T02:55:38Z", cat: "mac", name: "Prompt Shelf", board: "PROMPT SHELF", stack: "Swift · Claude Code", desc: "Load, track and copy sets of prompts from the Mac menu bar, with a Claude Code plugin and hook." },
   { id: "signupstudio", added: "2026-11-12T10:22:30Z", cat: "mac", name: "Signup Studio", board: "SIGNUP STUDIO", stack: "SwiftUI · macOS", desc: "Plans and tracks setting up profiles for my theme pages across TikTok, Instagram, YouTube and more, with copy buttons for every detail. An experimental signup window fills in the fields it recognises, and I review and submit each form myself." },
-  { id: "ledge", added: "2026-11-13T12:57:57Z", cat: "mac", name: "Ledge", board: "LEDGE", stack: "SwiftUI · macOS", desc: "A to-do list that lives in the MacBook notch. Hover over it and a panel drops down with today’s Todoist tasks, plus an on-device AI pick for what to do next. Lists sync with Pacer on my phone, and a “Claude” list hands tasks straight to Claude Code. Free, offline and private." },
-  { id: "replybell", added: "2026-11-08T03:06:29Z", cat: "mac", name: "Reply Bell", board: "REPLY BELL", stack: "Swift · macOS", desc: "A menu bar app that pings and shows a banner when an AI chat finishes replying, and turns amber when it’s waiting on your approval. Watches Claude, Codex, Gemini, Grok Bot and more." },
+  { id: "ledge", added: "2026-11-13T12:57:57Z", cat: "mac", name: "Ledge", board: "LEDGE", stack: "SwiftUI · macOS", desc: "A to-do list that lives in the MacBook notch. Hover over it and a panel drops down with today’s Todoist tasks, plus an on-device AI pick for what to do next and today’s brief from Brain. Lists sync with Pacer on my phone, and a “Claude” list hands tasks straight to Claude Code. Free, offline and private." },
+  { id: "replybell", added: "2026-11-08T03:06:29Z", cat: "mac", name: "Reply Bell", board: "REPLY BELL", stack: "Swift · macOS", desc: "A menu bar app that pings and shows a banner on every screen when an AI finishes replying, and turns amber when it’s waiting on your approval. Instead of guessing from the screen, it listens for each AI’s own “done” signal: Claude, Claude Code, Gemini, Antigravity and Grok Bot. It never reads what you or the AI wrote." },
   { id: "knockswitch", added: "2026-11-07T02:40:03Z", cat: "mac", name: "KnockSwitch", board: "KNOCKSWITCH", stack: "Swift · macOS", desc: "Listens for a knock on my door through the MacBook’s built-in mic, even with headphones in, then pauses whatever’s playing and slides one desktop to the left. It only counts 2 to 4 knocks in a row, and one click pauses it for 30 minutes." },
-  { id: "pace", added: "2026-11-07T02:36:40Z", cat: "ios", name: "Pace", board: "PACE", stack: "Swift · iOS", desc: "An iPhone planner with a calendar, assessment scanning, focus tools and my Ledge lists, synced with the Mac. Shows battery for my phone, Mac and watch, with an Apple Watch app and widgets." },
+  { id: "pace", added: "2026-11-07T02:36:40Z", cat: "ios", name: "Pacer", board: "PACER", stack: "Swift · iOS", desc: "An iPhone planner with a calendar, assessment scanning, focus tools and my Ledge lists, synced with the Mac. Shows battery for my phone, Mac and watch, with an Apple Watch app and widgets. A Brain tab lets me ask my second brain anything and opens its Safe with Face ID." },
   { id: "pocket", added: "2026-11-07T02:37:17Z", cat: "ios", name: "Pocket Games", board: "POCKET GAMES", stack: "SwiftUI · iOS", desc: "Two iOS games, Meadow Mates and Overpacked, with a companion website." },
   { id: "proofer", added: "2026-11-08T14:04:07Z", cat: "ios", name: "Proofer", board: "PROOFER", stack: "SwiftUI · iPadOS · macOS", desc: "A maths notebook for iPad and Mac. Write your working with Apple Pencil, pin the question, and Proofer checks every line, marking each step right or wrong and explaining exactly where it went wrong." },
   { id: "studylock", added: "2026-11-08T03:25:58Z", cat: "ios", name: "studylock", board: "STUDYLOCK", stack: "SwiftUI · iOS", desc: "A Screen Time study lock for HSC students, with Barnaby the Scholar Quokka. Apps stay locked until you photograph your notes and score 90% on a quiz made from them. Every pass feeds Barnaby and earns gems for his wardrobe." },
@@ -62,19 +62,23 @@ const projects = [
   { id: "flickboard", added: "2026-11-22T10:14:56Z", cat: "mac", name: "Flickboard", board: "FLICKBOARD", stack: "Swift · macOS", desc: "A 3D fingerboard that lives on the Mac wallpaper. One shortcut turns the trackpad into the board: two fingers roll it, a flick is a trick, and window edges are rails to grind. Combos earn coins for 84 decks, grips and wheels." },
   { id: "brim", added: "2026-11-22T11:05:19Z", cat: "mac", name: "Brim", board: "BRIM", stack: "Swift · macOS", desc: "Turns the trackpad edges into sliders. Slide up the right edge for volume and the left for brightness, swipe the bottom edge to skip tracks, and double-tap a top corner to open an app you pick. Hold Fn on the brightness edge for the keyboard backlight." },
   { id: "sonar", added: "2026-11-24T13:21:02Z", source: "sonar", live: { url: "https://sonar.postline.dpdns.org/", label: "Open Sonar", note: "Sign-in required" }, cat: "tools", name: "Sonar", board: "SONAR", stack: "Python · Oracle Cloud", desc: "A trend radar that spots fast-climbing repos, products, videos, hashtags, searches and companies before everyone else. It snapshots a dozen sources, scores how much faster than usual each thing is growing, and pings my phone when something takes off, plus a daily digest email." },
-  { id: "patchbay", added: "2026-11-24T13:07:47Z", cat: "tools", name: "Patchbay", board: "PATCHBAY", stack: "TypeScript · React · SQLite", desc: "A node map of everything I run, and a hub that routes messages between my apps. Draw a line on the map and the routing changes live, like Ledge sending tasks on to my phone. Small agents report on each machine, and there’s an iPhone app. A Claude node can update this site when one of my public repos ships something new. Still being built." },
+  { id: "patchbay", added: "2026-11-24T13:07:47Z", cat: "tools", name: "Patchbay", board: "PATCHBAY", stack: "TypeScript · React · SQLite", desc: "A node map of everything I run, and a hub that routes messages between my apps. Draw a line on the map and the routing changes live, like Ledge sending tasks on to my phone. Small agents report on each machine, and there’s an iPhone app. A Claude node can update this site when one of my public repos ships something new, and a watchdog pings my phone through Ping if the hub goes down." },
   { id: "toolwatcher", added: "2026-11-24T03:32:44Z", cat: "tools", name: "tool-watcher", board: "WATCHER", stack: "Shell · launchd", desc: "Hand a task to Claude Code by adding it to a list. A tiny Mac agent watches an inbox file and, the moment a new task lands, runs Claude headless and shows the result as a notification. Ledge’s “Claude” list feeds it." },
   { id: "lull", added: "2026-11-24T15:05:00Z", cat: "ios", name: "Lull", board: "LULL", stack: "SwiftUI · WidgetKit", desc: "Tells you the best time to order food delivery. It scores every 15 minutes of the day from the weather, rushes and public holidays, learns from how long your orders actually took, and has a widget for the best window." },
-  { id: "dockyard", added: "2026-11-25T03:37:19Z", live: { url: "https://dockyard.postline.dpdns.org/", label: "Open Dockyard", note: "Sign-in required" }, cat: "tools", name: "Dockyard", board: "DOCKYARD", stack: "FastAPI · SwiftUI", desc: "One dashboard for all my apps: the version, last commit and CI status of every repo, uptime checks on everything I host, and a weekly changelog of what shipped. A crane in the Mac menu bar gets a dot when something breaks, and it writes the Recently shipped list on this site." },
+  { id: "dockyard", added: "2026-11-25T03:37:19Z", live: { url: "https://dockyard.postline.dpdns.org/", label: "Open Dockyard", note: "Sign-in required" }, cat: "tools", name: "Dockyard", board: "DOCKYARD", stack: "FastAPI · SwiftUI", desc: "One dashboard for all my apps: the version, last commit and CI status of every repo, uptime checks on everything I host, and a weekly changelog of what shipped. A crane in the Mac menu bar gets a dot when something breaks, and it writes the Recently shipped list on this site. When Brain spots a new repo or site, Dockyard adds it and starts watching it." },
   { id: "tally", added: "2026-11-25T03:43:56Z", live: { url: "https://tally.postline.dpdns.org/", label: "Open Tally", note: "Sign-in required" }, cat: "tools", name: "Tally", board: "TALLY", stack: "FastAPI · SQLite", desc: "A stats hub for my theme pages. Every post is snapshotted at 1 hour, 24 hours, 3 days and a week, scored against its own account’s normal and tagged with its hook style, then it suggests the hook to try next. Reads YouTube now, with Instagram and TikTok to follow." },
   { id: "lastlight", added: "2026-12-05T02:30:00Z", source: "last-light", cat: "mac", name: "Last Light", board: "LAST LIGHT", stack: "Godot 4 · Mac and Windows", desc: "A 3D online co-op game for two, made for an AI game jam against a mate. The sun is overheating and the seas are rising, so you fly to other worlds, harvest them and build a shield around the sun before Earth drowns." },
-  { id: "bolt", added: "2026-12-05T00:57:00Z", cat: "mac", name: "Bolt", board: "BOLT", stack: "Swift · on-device speech", desc: "Voice control for my Mac. Hold a key, say what you want, let go: it opens apps, clicks buttons by name, types and runs Shortcuts, and hands longer jobs to Claude. Speech is transcribed on the Mac, and anything that sends, deletes or pays waits for my “yes”." },
+  { id: "bolt", added: "2026-12-05T00:57:00Z", cat: "mac", name: "Bolt", board: "BOLT", stack: "Swift · on-device speech", desc: "Voice control for my Mac. Hold a key, say what you want, let go: it opens apps, clicks buttons by name, types and runs Shortcuts, and hands longer jobs to Claude. Hold Fn to dictate anywhere, and “remember…” saves to Brain. Speech is transcribed on the Mac, and anything that sends, deletes or pays waits for my “yes”." },
   { id: "minecraft", added: "2026-12-04T06:50:00Z", cat: "tools", name: "Minecraft Server", board: "MINECRAFT", stack: "Paper · Oracle Cloud", desc: "A whitelisted Minecraft server on my free Oracle server that Java and Bedrock players can both join. One setup script installs everything, restarts it if it crashes, and takes a nightly backup that keeps the last 7." },
   { id: "clipqueue", added: "2026-11-29T12:46:00Z", cat: "tools", name: "ClipQueue", board: "CLIPQUEUE", stack: "Python · Oracle Cloud", desc: "Posts finished clips to TikTok on a schedule that ramps up slowly, 2 a day for the first week and then 4, spread across the day. It collects each published link for the clipping campaign. The clip maker that feeds it, ClipForge, is still being built." },
   { id: "rollcall", added: "2026-11-28T14:32:00Z", live: { url: "https://rollcall.postline.dpdns.org/", label: "Open Rollcall", note: "PIN required" }, cat: "web", name: "Rollcall", board: "ROLLCALL", stack: "Python · Instagram API", desc: "Keeps tabs on many Instagram accounts at once: time since the last post (green, amber, red), posts today, followers, and whether an account has disappeared. One Python file with no installs, checking each account gently every 20 minutes." },
   { id: "f6focus", added: "2026-11-28T12:32:00Z", cat: "mac", name: "F6 Focus", board: "F6 FOCUS", stack: "Swift · macOS", desc: "Makes the MacBook’s moon key run any Shortcut, like turning on a specific Focus, instead of plain Do Not Disturb. It takes about 0.2 seconds instead of 3, needs no special permissions, and also gives Fn+F1/F2 the keyboard backlight." },
   { id: "learningskills", added: "2026-11-27T08:30:00Z", cat: "tools", name: "Learning Skills", board: "LEARNING", stack: "Claude skills", desc: "Four tutoring skills for Claude: learn a whole unit to mastery, cram for one exam from its notification, tutor across a whole term while tracking each topic, or do that and plan the study sessions into Todoist." },
   { id: "brazilbinge", added: "2026-11-26T08:37:00Z", live: { url: "https://brandonshev.github.io/brazil-binge/", label: "Open Brazil Binge" }, cat: "web", name: "Brazil Binge", board: "BRAZIL", stack: "HTML · free AI models", desc: "Earn YouTube time by answering HSC Economics questions on my Brazil case study: 45 seconds for a good written answer, 20 for multiple choice, nothing for a wrong one. Written answers are marked by a chain of free AI models." },
+  { id: "brain", added: "2026-12-12T12:18:00Z", live: { url: "https://brain.postline.dpdns.org/", label: "Open Brain", note: "Sign-in required" }, cat: "web", name: "Brain", board: "BRAIN", stack: "Cloudflare Workers · GitHub Actions", desc: "My second brain. Apps, iPhone Shortcuts and Claude send it facts, links and reels; it transcribes and files them into notes, keeps a map of my accounts and projects, and answers questions from my own notes with sources. Bolt, Ledge, Pacer, Dockyard and Patchbay all plug into it, and there’s a passkey-locked Safe. Runs free on Cloudflare." },
+  { id: "ping", added: "2026-12-12T13:52:00Z", cat: "ios", name: "Ping", board: "PING", stack: "SwiftUI · FastAPI · APNs", desc: "My own push notification service, replacing the free one all my scripts used to share. One curl sends an alert straight to my iPhone through Apple’s push service, with channels, priorities that can break through Focus, tap-to-run buttons and Live Activities for scores and progress. All my apps alert through it now." },
+  { id: "shabti", added: "2026-12-11T13:33:00Z", cat: "mac", name: "Shabti Pet", board: "SHABTI", stack: "Electron · Three.js · Ollama", desc: "A little 3D companion that walks around my Mac’s desktop: a bee, an axolotl, or an Egyptian shabti in clay, faience, lapis or gold. It turns its head, waves and dances, and clicking it opens a chat that runs on a local AI model." },
+  { id: "ttv", added: "2026-12-11T13:39:00Z", cat: "tools", name: "Trend to Video", board: "TTV", stack: "Python · ffmpeg · Whisper", desc: "Turns a script into a finished video for my YouTube channels: voices the narration, pulls the source clips, edits it all together with stat cards, then listens back to its own video to catch misread words, black frames, silences and bad loudness before I see it." },
 ];
 
 const games = [
@@ -276,7 +280,7 @@ const demos = {
         <div class="composer"><span id="cstate">Generating</span><span class="ctrl" id="ctrl"></span></div></div>
       <span class="hint mono" id="hint">You’re in another app</span></div>`;
     const el = $(".d-bell", s), banner = $(".banner", s), lines = [...s.querySelectorAll(".msg.ai i")];
-    const rounds = [["Claude", "done", "Claude finished replying"], ["Codex", "input", "Codex needs your approval"], ["Gemini", "done", "Gemini finished replying"]];
+    const rounds = [["Claude", "done", "Claude finished replying"], ["Claude Code", "input", "Claude Code needs your approval"], ["Gemini", "done", "Gemini finished replying"]];
     let k = 0;
     const run = () => {
       const [app, kind, text] = rounds[k++ % rounds.length];
@@ -676,6 +680,63 @@ const demos = {
       T.after(1800, () => { m.textContent = "Correct · +0:45"; m.className = "mono bb-m ok"; time.textContent = "0:45 left"; vid.classList.add("on"); });
     };
     run(); T.every(5400, run);
+  },
+
+  brain(s, T) {
+    const qs = [["When does my GitHub token expire?", "Next March · from your tech map"], ["What did I ship this week?", "Brain 1.0, Ping 1.0, Dockyard 1.0 · 3 sources"], ["What’s Rollcall for?", "Tracks my Instagram pages · 2 notes"]];
+    s.innerHTML = `<div class="d-brain"><div class="br-in mono"><span>Inbox</span><i>reel · filed</i><i>link · filed</i><i>fact · saved</i></div><div class="br-ask"><span class="mono br-k">Ask Brain</span><b id="br-q"></b><span class="br-a" id="br-a"></span></div></div>`;
+    const q = $("#br-q", s), a = $("#br-a", s), ins = [...s.querySelectorAll(".br-in i")];
+    let n = 0;
+    const run = () => {
+      const [qq, aa] = qs[n++ % qs.length];
+      q.textContent = ""; a.textContent = ""; ins.forEach((x) => x.classList.remove("on"));
+      ins.forEach((x, i) => T.after(200 + i * 350, () => x.classList.add("on")));
+      qq.split(" ").forEach((w, i) => T.after(400 + i * 130, () => (q.textContent += (i ? " " : "") + w)));
+      T.after(600 + qq.split(" ").length * 130, () => (a.textContent = aa));
+    };
+    run(); T.every(5200, run);
+  },
+
+  ping(s, T) {
+    const ms = [["🏀", "nba", "Final: Lakers 120–118", "Box score"], ["⚠️", "dockyard", "Pi is offline", "Restart"], ["✅", "tally", "New best hook this week", "Open"]];
+    s.innerHTML = `<div class="d-ping"><div class="pg-cmd mono" id="pg-cmd"></div><div class="pg-phone"><div class="pg-island"></div><div id="pg-list"></div></div></div>`;
+    const cmd = $("#pg-cmd", s), list = $("#pg-list", s);
+    let n = 0;
+    const run = () => {
+      const [e, ch, t, b] = ms[n++ % ms.length];
+      cmd.textContent = `$ curl -d "${t}" push…/${ch}`;
+      T.after(700, () => {
+        list.insertAdjacentHTML("afterbegin", `<div class="pg-n"><span>${e}</span><div><em class="mono">${ch} · now</em><b>${t}</b><i>${b}</i></div></div>`);
+        while (list.children.length > 3) list.lastElementChild.remove();
+      });
+    };
+    run(); T.every(2600, run);
+  },
+
+  shabti(s, T) {
+    s.innerHTML = `<div class="d-shabti"><div class="sh-dock"></div><div class="sh-pet" id="sh-pet"><i class="sh-head"></i><i class="sh-body"></i><i class="sh-arm"></i></div><div class="sh-bubble" id="sh-b"></div><span class="mono sh-mat" id="sh-m"></span></div>`;
+    const pet = $("#sh-pet", s), b = $("#sh-b", s), m = $("#sh-m", s);
+    const mats = [["Gold", "#d9a93a"], ["Lapis", "#3d5fa8"], ["Faience", "#3aa79a"], ["Clay", "#b06a45"]];
+    const lines = ["Need a break yet?", "I’ll do the work for you.", "*waves*"];
+    let n = 0, x = 20, dir = 1;
+    T.frame(() => { x += dir * 0.15; if (x > 72 || x < 10) dir *= -1; pet.style.left = x + "%"; pet.classList.toggle("flip", dir < 0); });
+    const run = () => {
+      const [name, c] = mats[n % mats.length]; pet.style.setProperty("--c", c); m.textContent = `Mob → Shabti · ${name}`;
+      b.classList.remove("show"); pet.classList.remove("wave");
+      T.after(900, () => { b.textContent = lines[n % lines.length]; b.style.left = Math.min(x, 60) + "%"; b.classList.add("show"); pet.classList.add("wave"); n++; });
+    };
+    run(); T.every(3400, run);
+  },
+
+  ttv(s, T) {
+    const steps = ["Voice narration", "Download source clips", "Edit + stat cards", "Whisper read-back", "Loudness · black frames"];
+    s.innerHTML = `<div class="d-ttv"><div class="tv-steps">${steps.map((t) => `<div class="tv-row"><i></i><span>${t}</span><em class="mono"></em></div>`).join("")}</div><div class="tv-tl"><i class="v"></i><i class="a"></i><i class="c"></i></div></div>`;
+    const rows = [...s.querySelectorAll(".tv-row")], res = ["0:58", "6 clips", "1080×1920", "WER 1.2%", "−14 LUFS"];
+    const run = () => {
+      rows.forEach((r) => { r.className = "tv-row"; $("em", r).textContent = ""; });
+      rows.forEach((r, i) => { T.after(300 + i * 650, () => r.classList.add("run")); T.after(800 + i * 650, () => { r.className = "tv-row done"; $("em", r).textContent = res[i]; }); });
+    };
+    run(); T.every(5600, run);
   },
 
   whopclipper(s, T) {
