@@ -1,5 +1,5 @@
-// Showoff v3.18.1
-const VERSION = "3.18.1";
+// Showoff v3.18.2
+const VERSION = "3.18.2";
 
 /* ---------- Data ---------- */
 // One line per filter: label, and the short note shown in the About panel
@@ -83,7 +83,7 @@ const projects = [
   { id: "rerun", added: "2026-12-16T01:13:00Z", cat: "ios", name: "rerun.", board: "RERUN.", stack: "SwiftUI · Supabase", desc: "My friend group’s week, turned into a two-minute episode every Sunday. Everyone ticks a few photos they already took, and the app builds an episode with captions, predictions and “most likely to” rounds. Old moments come back later. Photos are safety-checked before anyone sees them. In TestFlight with friends." },
   { id: "guitarcoach", added: "2026-12-15T09:11:00Z", cat: "ios", name: "Guitar Coach", board: "GUITAR", stack: "SwiftUI · Apple Vision", desc: "An iPhone app that watches me play guitar through the front camera and flags when my form slips: a bent wrist, flat fingers or slouching. It never listens and nothing leaves the phone. The first version tests which camera angle tracks hands best. Early days." },
   { id: "pingme", added: "2026-12-16T06:23:00Z", cat: "tools", name: "ping me", board: "PING ME", stack: "Claude Code plugin · Python", desc: "Lets me walk away from Claude Code. My phone gets a Ping when a chat needs me, asks a question or finishes, with a one-line summary written on the Mac by Apple Intelligence and an Open Claude button. Patchbay switches it on or off per chat." },
-  { id: "atar", added: "2026-12-18T03:30:00Z", source: "atar", live: { url: "https://brandonshev.github.io/atar/", label: "Open the calculator" }, cat: "web", name: "ATAR Reverse Engineer", board: "ATAR", stack: "JavaScript · UAC data", desc: "Type in your HSC subjects and school ranks and it predicts your exam, moderated assessment, HSC and scaled marks, then simulates 3,000 HSC years to give your likely ATAR as a probability curve and works backwards to the rank you need for a target. Built on UAC 2026 scaling data and a school's own results report, and checked against the school's real ATAR results." },
+  { id: "atar", added: "2026-12-18T03:30:00Z", source: "atar-calculator", live: { url: "https://brandonshev.github.io/atar-calculator/", label: "Open the calculator" }, cat: "web", name: "ATAR Calculator", board: "ATAR", stack: "JavaScript · UAC data", desc: "Type in your HSC subjects and school ranks and it predicts your exam, moderated assessment, HSC and scaled marks, then simulates 3,000 HSC years to give your likely ATAR as a probability curve and works backwards to the rank you need for a target. Built on UAC 2026 scaling data and a school's own results report, and checked against the school's real ATAR results." },
 ];
 
 const games = [
