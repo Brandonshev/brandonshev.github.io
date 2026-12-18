@@ -1,5 +1,5 @@
-// Showoff v3.17.1
-const VERSION = "3.17.1";
+// Showoff v3.18.0
+const VERSION = "3.18.0";
 
 /* ---------- Data ---------- */
 // One line per filter: label, and the short note shown in the About panel
@@ -83,6 +83,7 @@ const projects = [
   { id: "rerun", added: "2026-12-16T01:13:00Z", cat: "ios", name: "rerun.", board: "RERUN.", stack: "SwiftUI · Supabase", desc: "My friend group’s week, turned into a two-minute episode every Sunday. Everyone ticks a few photos they already took, and the app builds an episode with captions, predictions and “most likely to” rounds. Old moments come back later. Photos are safety-checked before anyone sees them. In TestFlight with friends." },
   { id: "guitarcoach", added: "2026-12-15T09:11:00Z", cat: "ios", name: "Guitar Coach", board: "GUITAR", stack: "SwiftUI · Apple Vision", desc: "An iPhone app that watches me play guitar through the front camera and flags when my form slips: a bent wrist, flat fingers or slouching. It never listens and nothing leaves the phone. The first version tests which camera angle tracks hands best. Early days." },
   { id: "pingme", added: "2026-12-16T06:23:00Z", cat: "tools", name: "ping me", board: "PING ME", stack: "Claude Code plugin · Python", desc: "Lets me walk away from Claude Code. My phone gets a Ping when a chat needs me, asks a question or finishes, with a one-line summary written on the Mac by Apple Intelligence and an Open Claude button. Patchbay switches it on or off per chat." },
+  { id: "atar", added: "2026-12-18T03:30:00Z", source: "atar", live: { url: "https://brandonshev.github.io/atar/", label: "Open the calculator" }, cat: "web", name: "ATAR Reverse Engineer", board: "ATAR", stack: "JavaScript · UAC data", desc: "Type in your HSC subjects and school ranks and it simulates 3,000 HSC years to give your likely ATAR as a probability curve, then works backwards to the rank you need in each subject for a target. Built on UAC's 2026 scaling data and the Band 6 results of the top 10 NSW schools, and it shows all the maths step by step." },
 ];
 
 const games = [
@@ -531,6 +532,24 @@ const demos = {
     run(); T.every(6800, run);
   },
 
+  atar(s, T) {
+    const pts = Array.from({ length: 41 }, (_, i) => { const x = 80 + i * 0.5, z = (x - 94.6) / 2.4, sk = x < 94.6 ? 1.6 : 0.8; return [x, Math.exp(-((x - 94.6) ** 2) / (2 * (2.2 * sk) ** 2))]; });
+    const X = (x) => ((x - 80) / 20) * 340 + 10, Y = (d) => 120 - d * 96;
+    const line = pts.map(([x, d], i) => `${i ? "L" : "M"}${X(x).toFixed(1)} ${Y(d).toFixed(1)}`).join("");
+    s.innerHTML = `<div class="d-atar"><div class="at-top"><div><span class="mono at-k">Predicted ATAR</span><b id="at-med">—</b></div><div class="at-p"><span class="mono at-k" id="at-lab">Chance of 90+</span><b id="at-pr">—</b></div></div>
+      <svg viewBox="0 0 360 130" class="at-svg"><clipPath id="at-c"><rect id="at-r" x="0" y="0" width="0" height="130"/></clipPath><path d="${line}L${X(100)} 120L${X(80)} 120Z" class="at-fill"/><path d="${line}L${X(100)} 120L${X(80)} 120Z" class="at-hi" clip-path="url(#at-c)"/><path d="${line}" class="at-line"/><line id="at-t" y1="8" y2="120" class="at-tl"/></svg>
+      <div class="at-axis mono"><span>80</span><span>85</span><span>90</span><span>95</span><span>100</span></div><span class="mono at-need" id="at-need"></span></div>`;
+    const med = $("#at-med", s), pr = $("#at-pr", s), lab = $("#at-lab", s), r = $("#at-r", s), tl = $("#at-t", s), need = $("#at-need", s);
+    const set = (t, p, n) => { r.setAttribute("x", X(t)); r.setAttribute("width", 360 - X(t)); tl.setAttribute("x1", X(t)); tl.setAttribute("x2", X(t)); lab.textContent = `Chance of ${t}+`; pr.textContent = p; need.textContent = n; };
+    const run = () => {
+      med.textContent = "—"; set(100, "—", "");
+      [88.2, 91.7, 93.9, 94.6].forEach((v, i) => T.after(250 + i * 220, () => (med.textContent = v.toFixed(2))));
+      T.after(1300, () => set(90, "86%", "Holding your ranks clears 90"));
+      T.after(3200, () => set(95, "47%", "For 95: Maths Adv rank 54 → 31"));
+      T.after(5100, () => set(98, "9%", "For 98: Economics rank 21 → 6"));
+    };
+    run(); T.every(7200, run);
+  },
   lull(s, T) {
     const sc = [42, 38, 55, 71, 83, 88, 79, 52, 34, 30, 46, 64, 77, 69, 58, 49];
     const lbl = (v) => (v >= 75 ? "Great" : v >= 60 ? "Good" : v >= 45 ? "Okay" : "Busy");

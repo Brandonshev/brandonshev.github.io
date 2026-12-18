@@ -995,6 +995,16 @@ dialog video { width: 100%; background: #000; aspect-ratio: 16 / 10; }
 .d-watch .tw-note b { font-size: 11px; color: var(--text); } .d-watch .tw-note.show { opacity: 1; transform: none; }
 
 /* v3.17.1 demo: Lull */
+.d-atar { position: absolute; inset: 0; display: flex; flex-direction: column; gap: 6px; padding: 16px 18px; }
+.d-atar .at-top { display: flex; justify-content: space-between; align-items: flex-start; }
+.d-atar .at-k { display: block; font-size: 10px; color: var(--muted); margin-bottom: 2px; }
+.d-atar .at-top b { font: 500 22px/1.1 var(--display); color: var(--text); font-variant-numeric: tabular-nums; }
+.d-atar .at-p { text-align: right; } .d-atar .at-p b { background: #ffe600; color: #0c0c0b; padding: 0 6px; border-radius: 3px; }
+.d-atar .at-svg { flex: 1; width: 100%; min-height: 0; }
+.d-atar .at-fill { fill: var(--line-strong); opacity: .45; } .d-atar .at-hi { fill: #ffe600; } .d-atar .at-line { fill: none; stroke: var(--text); stroke-width: 2; }
+.d-atar .at-tl { stroke: var(--text); stroke-width: 1.5; } .d-atar #at-r { transition: x 500ms var(--ease), width 500ms var(--ease); } .d-atar .at-tl { transition: x1 500ms var(--ease), x2 500ms var(--ease); }
+.d-atar .at-axis { display: flex; justify-content: space-between; font-size: 9px; color: var(--muted); padding: 0 6px; }
+.d-atar .at-need { font-size: 10px; color: var(--text-2); min-height: 12px; }
 .d-lull { position: absolute; inset: 0; display: flex; flex-direction: column; gap: 10px; padding: 16px 18px; }
 .d-lull .ll-top { display: flex; justify-content: space-between; align-items: flex-start; }
 .d-lull .ll-k { display: block; font-size: 10px; color: var(--muted); margin-bottom: 2px; }
