@@ -1,5 +1,5 @@
-// Showoff v3.18.3
-const VERSION = "3.18.3";
+// Showoff v3.19.0
+const VERSION = "3.19.0";
 
 /* ---------- Data ---------- */
 // One line per filter: label, and the short note shown in the About panel
@@ -13,7 +13,7 @@ const CATS = [
 ];
 
 // Featured carousel: the two newest projects (by `added`) plus these fixed picks
-const PICKS = ["orbit", "skylar"];
+const PICKS = ["frameworks", "skylar"];
 // Always shown first in the featured carousel
 const FEATURED_FIRST = "skylar";
 
@@ -23,9 +23,9 @@ const projects = [
   { id: "orbit", added: "2026-11-07T12:42:06Z", cat: "web", name: "Orbit TV Launcher", board: "ORBIT", stack: "HTML · Tizen", desc: "A Samsung TV launcher where the remote moves between planets and each planet opens an app.", rec: { src: "assets/orbit.mp4", poster: "assets/orbit.jpg", cap: "Moving between planets in the browser preview, using the same arrow keys as the TV remote." } },
   { id: "dot", added: "2026-11-07T12:42:00Z", cat: "web", name: "Dot Matrix Home", board: "DOT MATRIX", stack: "HTML · webOS", desc: "An LG TV home screen with dot-matrix type, a clock and colours that follow the selected app.", rec: { src: "assets/dot.mp4", poster: "assets/dot.jpg", cap: "Browsing the sample app list while the dot-matrix colour follows the selection." } },
   { id: "crate", added: "2026-11-07T02:37:42Z", cat: "mac", name: "Crate", board: "CRATE", stack: "Swift · macOS", desc: "Explore your music library as a map you can wander through, with a queue and saved sessions." },
-  { id: "barback", added: "2026-11-07T02:37:26Z", cat: "mac", name: "Barback", board: "BARBACK", stack: "Swift · macOS", desc: "A menu bar folder. Every icon left of its ‹ button folds away, and one click opens them back out across the menu bar. If there are too many to fit, swipe sideways to scroll them, even past the notch. No permissions needed." },
+  { id: "barback", added: "2026-11-07T02:37:26Z", cat: "mac", name: "Barback", board: "BARBACK", stack: "Swift · macOS", desc: "A menu bar folder. ⌘-drag any icon to the left of its › button and it folds away, and one click opens them all back out across the menu bar. Rebuilt for macOS 27. If there are too many to fit, swipe sideways to scroll them, even past the notch. No permissions needed." },
   { id: "ebb", added: "2026-11-07T02:37:33Z", cat: "mac", name: "Ebb", board: "EBB", stack: "Swift · macOS", desc: "Set a charge limit for a plugged-in MacBook, hold a target charge, or charge to full on demand." },
-  { id: "farsight", added: "2026-11-07T02:37:58Z", cat: "mac", name: "Farsight", board: "FARSIGHT", stack: "Swift · Apple platforms", desc: "An encrypted remote desktop. Control my Mac or Windows PC from my Mac, iPhone or iPad, at home or over mobile data through my own relay server, with a key bar for Windows shortcuts on the phone." },
+  { id: "farsight", added: "2026-11-07T02:37:58Z", cat: "mac", name: "Farsight", board: "FARSIGHT", stack: "Swift · Apple platforms", desc: "An encrypted remote desktop. Control my Mac or Windows PC from my Mac, iPhone or iPad, at home or over mobile data through my own relay server, with a key bar for Windows shortcuts on the phone. On the Mac, a Windows menu adds Search, Task View, desktops and snapping, and the Windows host copes with rotated and mixed-size monitors." },
   { id: "switchboard", added: "2026-11-07T02:37:50Z", cat: "mac", name: "Switchboard", board: "SWITCHBOARD", stack: "Swift · macOS", desc: "A dashboard and menu bar app for tracking activity and usage across AI tools." },
   { id: "promptshelf", added: "2026-11-07T02:55:38Z", cat: "mac", name: "Prompt Shelf", board: "PROMPT SHELF", stack: "Swift · Claude Code", desc: "Load, track and copy sets of prompts from the Mac menu bar, with a Claude Code plugin and hook." },
   { id: "signupstudio", added: "2026-11-12T10:22:30Z", cat: "mac", name: "Signup Studio", board: "SIGNUP STUDIO", stack: "SwiftUI · macOS", desc: "Plans and tracks setting up profiles for my theme pages across TikTok, Instagram, YouTube and more, with copy buttons for every detail. An experimental signup window fills in the fields it recognises, and I review and submit each form myself." },
@@ -82,8 +82,9 @@ const projects = [
   { id: "ttv", added: "2026-12-11T13:39:00Z", cat: "tools", name: "Trend to Video", board: "TTV", stack: "Python · ffmpeg · Whisper", desc: "Turns a script into a finished video for my YouTube channels: voices the narration, pulls the source clips, edits it all together with stat cards, then listens back to its own video to catch misread words, black frames, silences and bad loudness before I see it." },
   { id: "rerun", added: "2026-12-16T01:13:00Z", cat: "ios", name: "rerun.", board: "RERUN.", stack: "SwiftUI · Supabase", desc: "My friend group’s week, turned into a two-minute episode every Sunday. Everyone ticks a few photos they already took, and the app builds an episode with captions, predictions and “most likely to” rounds. Old moments come back later. Photos are safety-checked before anyone sees them. In TestFlight with friends." },
   { id: "guitarcoach", added: "2026-12-15T09:11:00Z", cat: "ios", name: "Guitar Coach", board: "GUITAR", stack: "SwiftUI · Apple Vision", desc: "An iPhone app that watches me play guitar through the front camera and flags when my form slips: a bent wrist, flat fingers or slouching. It never listens and nothing leaves the phone. The first version tests which camera angle tracks hands best. Early days." },
-  { id: "pingme", added: "2026-12-16T06:23:00Z", cat: "tools", name: "ping me", board: "PING ME", stack: "Claude Code plugin · Python", desc: "Lets me walk away from Claude Code. My phone gets a Ping when a chat needs me, asks a question or finishes, with a one-line summary written on the Mac by Apple Intelligence and an Open Claude button. Patchbay switches it on or off per chat." },
+  { id: "pingme", added: "2026-12-16T06:23:00Z", cat: "tools", name: "ping me", board: "PING ME", stack: "Claude Code plugin · Python", desc: "Lets me walk away from Claude Code. My phone gets a Ping when a chat needs me, asks a question or finishes, with a one-line summary from Claude Haiku and an Open Claude button. I can answer a question straight from the notification, it pings for Codex too, and Patchbay switches each chat and each AI on or off." },
   { id: "atar", added: "2026-12-18T03:30:00Z", source: "atar-calculator", live: { url: "https://brandonshev.github.io/atar-calculator/", label: "Open the calculator" }, cat: "web", name: "ATAR Calculator", board: "ATAR", stack: "JavaScript · UAC data", desc: "Pick your school, your subjects and your ranks, then predict your ATAR or find the ranks you need for a target. Behind the four simple steps, it models your exam, moderated assessment, HSC and scaled marks and simulates 3,000 HSC years. Built on UAC 2026 scaling data and a school's own results report, and checked against the school's real ATAR results." },
+  { id: "frameworks", added: "2026-12-19T14:18:00Z", cat: "ios", name: "frameworks", board: "FRAMEWORKS", stack: "SwiftUI · SwiftData · Supabase", desc: "A salon-style art wall for the things I love: songs, albums, movies, TV, books and photos, each hung in its own gold frame with a little placard. Save from other apps with the share button, write placard notes with on-device Apple Intelligence, and share pieces with all friends or just one group. Private pieces never leave the phone. In TestFlight." },
 ];
 
 const games = [
@@ -805,6 +806,20 @@ const demos = {
       n.classList.remove("show"); T.after(400, () => { h.textContent = `showoff: ${what}`; b.textContent = body; n.className = "pm-n show " + col; });
     };
     run(); T.every(2800, run);
+  },
+
+  frameworks(s, T) {
+    const pieces = [["Film", "#2d4a6b", "A rainy night drive", "w2 h2"], ["Album", "#b5553c", "Summer on repeat", ""], ["Book", "#3e6b4f", "Read twice", "h2"], ["Photo", "#c9a46a", "Beach, Jan", ""], ["TV", "#5a3e6b", "Finale night", "w2"], ["Song", "#2f6b6b", "First car song", ""]];
+    s.innerHTML = `<div class="d-fw"><div class="fw-wall">${pieces.map(([k, c, n, cls]) => `<div class="fw-f ${cls}"><i style="background:${c}"><span class="mono">${k}</span></i></div>`).join("")}</div><div class="fw-plac" id="fw-p"><b id="fw-n"></b><span class="mono" id="fw-k"></span></div></div>`;
+    const fr = [...s.querySelectorAll(".fw-f")], pl = $("#fw-p", s), n = $("#fw-n", s), k = $("#fw-k", s);
+    let i = 0;
+    const run = () => {
+      fr.forEach((f) => f.classList.remove("on")); pl.classList.remove("show");
+      const j = i++ % pieces.length; fr[j].classList.add("on");
+      T.after(300, () => { n.textContent = pieces[j][2]; k.textContent = `${pieces[j][0]} · shared with friends`; pl.classList.add("show"); });
+    };
+    fr.forEach((f, idx) => { f.style.opacity = 0; T.after(120 * idx, () => (f.style.opacity = 1)); });
+    T.after(900, () => { run(); T.every(2200, run); });
   },
 
   whopclipper(s, T) {

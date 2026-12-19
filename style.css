@@ -1172,3 +1172,14 @@ dialog video { width: 100%; background: #000; aspect-ratio: 16 / 10; }
 .d-pingme .pm-n { position: absolute; left: 16px; right: 16px; bottom: 16px; display: grid; gap: 3px; padding: 10px 12px; border-radius: 14px; background: rgba(40,44,56,0.95); border: 1px solid var(--line-strong); border-left: 3px solid var(--pos); opacity: 0; transform: translateY(8px); transition: opacity 250ms, transform 250ms; }
 .d-pingme .pm-n.show { opacity: 1; transform: none; } .d-pingme .pm-n.a { border-left-color: var(--amber); }
 .d-pingme .pm-n .mono { font-size: 10px; color: var(--muted); } .d-pingme .pm-n b { font: 500 13px/1.3 var(--sans); color: var(--text); } .d-pingme .pm-n i { font-style: normal; font-size: 11px; color: #9fc8ff; }
+
+/* v3.19.0 demo: frameworks */
+.d-fw { position: absolute; inset: 0; background: linear-gradient(180deg, #3b2f2a, #2a2220); display: grid; grid-template-rows: 1fr auto; padding: 14px 16px; gap: 10px; }
+.d-fw .fw-wall { display: grid; grid-template-columns: repeat(5, 1fr); grid-auto-rows: 44px; gap: 10px; grid-auto-flow: dense; }
+.d-fw .fw-f { padding: 4px; border-radius: 2px; background: linear-gradient(135deg, #e8c66a, #a8802e 55%, #e2c06a); box-shadow: 0 4px 10px rgba(0,0,0,0.45); transition: opacity 400ms, transform 300ms var(--ease); }
+.d-fw .fw-f.w2 { grid-column: span 2; } .d-fw .fw-f.h2 { grid-row: span 2; }
+.d-fw .fw-f i { display: grid; place-items: end start; width: 100%; height: 100%; padding: 4px; box-shadow: inset 0 0 0 2px rgba(0,0,0,0.25); }
+.d-fw .fw-f i span { font-style: normal; font-size: 8px; color: rgba(255,255,255,0.75); }
+.d-fw .fw-f.on { transform: scale(1.06); box-shadow: 0 8px 18px rgba(0,0,0,0.55), 0 0 0 2px rgba(255,230,160,0.4); }
+.d-fw .fw-plac { justify-self: center; display: grid; gap: 2px; text-align: center; padding: 6px 14px; border-radius: 3px; background: #f2ead8; color: #2a2220; opacity: 0; transform: translateY(4px); transition: opacity 250ms, transform 250ms; }
+.d-fw .fw-plac.show { opacity: 1; transform: none; } .d-fw .fw-plac b { font: 500 12px/1.2 Georgia, serif; } .d-fw .fw-plac span { font-size: 9px; color: #6b5a4a; }
