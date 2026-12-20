@@ -1,6 +1,53 @@
 {
-  "generated": "2026-12-13T07:00:07Z",
+  "generated": "2026-12-20T07:00:04Z",
   "items": [
+    {
+      "repo": "sonar",
+      "url": "https://github.com/Brandonshev/sonar",
+      "week": "2026-W51",
+      "week_start": "13 Dec 2026",
+      "week_end": "20 Dec 2026",
+      "version": null,
+      "summary": "2 features and 3 changes. Highlight: TikTok: discover new memes from Know Your Meme and TikTok search suggestions.",
+      "commits": 5,
+      "highlights": [
+        "TikTok: discover new memes from Know Your Meme and TikTok search suggestions",
+        "Alerts go through Patchbay so its switches can mute them (1.2.0)"
+      ]
+    },
+    {
+      "repo": "atar-calculator",
+      "url": "https://github.com/Brandonshev/atar-calculator",
+      "week": "2026-W51",
+      "week_start": "13 Dec 2026",
+      "week_end": "20 Dec 2026",
+      "version": "v3.0.0",
+      "summary": "Shipped v3.0.0.",
+      "commits": 4,
+      "highlights": []
+    },
+    {
+      "repo": "rerun-legal",
+      "url": "https://github.com/Brandonshev/rerun-legal",
+      "week": "2026-W51",
+      "week_start": "13 Dec 2026",
+      "week_end": "20 Dec 2026",
+      "version": null,
+      "summary": "2 changes.",
+      "commits": 2,
+      "highlights": []
+    },
+    {
+      "repo": "scout",
+      "url": "https://github.com/Brandonshev/scout",
+      "week": "2026-W51",
+      "week_start": "13 Dec 2026",
+      "week_end": "20 Dec 2026",
+      "version": "v0.17.0",
+      "summary": "Shipped v0.17.0.",
+      "commits": 1,
+      "highlights": []
+    },
     {
       "repo": "codedrop",
       "url": "https://github.com/Brandonshev/codedrop",
@@ -119,17 +166,6 @@
         "ARM server handoff: current server state, leave app moves to Brandon",
         "Add instaloader==4.16 (pinned) for the Instagram source"
       ]
-    },
-    {
-      "repo": "codedrop",
-      "url": "https://github.com/Brandonshev/codedrop",
-      "week": "2026-W47",
-      "week_start": "15 Nov 2026",
-      "week_end": "22 Nov 2026",
-      "version": "v2.0.0",
-      "summary": "Shipped v2.0.0.",
-      "commits": 2,
-      "highlights": []
     }
   ]
 }
