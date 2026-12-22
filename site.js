@@ -1,5 +1,5 @@
-// Showoff v3.20.0
-const VERSION = "3.20.0";
+// Showoff v3.21.0
+const VERSION = "3.21.0";
 
 /* ---------- Data ---------- */
 // One line per filter: label, and the short note shown in the About panel
@@ -86,6 +86,7 @@ const projects = [
   { id: "atar", added: "2026-12-18T03:30:00Z", source: "atar-calculator", live: { url: "https://brandonshev.github.io/atar-calculator/", label: "Open the calculator" }, cat: "web", name: "ATAR Calculator", board: "ATAR", stack: "JavaScript · UAC data", desc: "Pick your school, your subjects and your ranks, then predict your ATAR or find the ranks you need for a target. Behind the four simple steps, it models your exam, moderated assessment, HSC and scaled marks and simulates 3,000 HSC years. Built on UAC 2026 scaling data and a school's own results report, and checked against the school's real ATAR results." },
   { id: "frameworks", added: "2026-12-19T14:18:00Z", cat: "ios", name: "frameworks", board: "FRAMEWORKS", stack: "SwiftUI · SwiftData · Supabase", desc: "A salon-style art wall for the things I love: songs, albums, movies, TV, books and photos, each hung in its own gold frame with a little placard. Save from other apps with the share button, write placard notes with on-device Apple Intelligence, and share pieces with all friends or just one group, who can react with emoji. It opens by zooming into a pearl earring. Private pieces never leave the phone. In TestFlight." },
   { id: "mockdrop", added: "2026-12-20T11:09:00Z", live: { url: "https://brandonshev.github.io/mockdrop/", label: "Open Mockdrop" }, cat: "web", name: "Mockdrop", board: "MOCKDROP", stack: "React · TypeScript", desc: "A drag-and-drop designer for iPhone app screens. Drag iOS-style buttons, lists, tab bars, charts and toggles onto a phone, they snap into place, and you preview it in light or dark with the iOS 26 glass look. Export PNGs, or a prompt and zip Claude can turn into real SwiftUI or React code. Installs as a desktop app." },
+  { id: "cue", added: "2026-12-22T02:42:51Z", cat: "web", name: "cue", board: "CUE", stack: "JavaScript · MediaPipe", desc: "A video editor I talk to. I turn on my webcam, say what I want and it happens on screen while I film: captions, zooms, backgrounds, filters. Then my hands take over. I can drag out x-ray boxes, pull playable strings out of the air, bend water and freeze it, or take apart an arc reactor. Hand and face tracking runs on my Mac, and the clean recording is always kept, so any edit can be changed later." },
 ];
 
 const games = [
@@ -823,6 +824,61 @@ const demos = {
     T.after(900, () => { run(); T.every(2200, run); });
   },
 
+  cue(s, T) {
+    const W = s.clientWidth || 340, H = s.clientHeight || 216, X = W / 2, SCENE = 4200;
+    s.innerHTML = `<div class="d-cue"><canvas style="width:${W}px;height:${H}px"></canvas><span class="cu-say"><i></i><b></b></span></div>`;
+    const g = fitCanvas($("canvas", s), W, H), said = $(".cu-say b", s), ease = (k) => { k = Math.max(0, Math.min(1, k)); return k * k * (3 - 2 * k); }, mix = (a, b, k) => a + (b - a) * k;
+    const lines = ["let me drag out x-ray boxes", "let me pull strings out of the air", "let me bend water", "give me an arc reactor"];
+    const ring = (x, y, rx, ry, turn = 0) => { g.beginPath(); g.ellipse(x, y, Math.max(0, rx), Math.max(0, ry), turn, 0, 7); };
+    // how: 0 open hand, 1 pinch, 2 fist. side flips the thumb
+    const hand = (x, y, how, side) => {
+      g.strokeStyle = g.fillStyle = "#c4a68b"; g.lineWidth = 5; g.lineCap = "round"; g.beginPath(); g.roundRect(x - 9, y - 7, 18, 19, 7); g.fill();
+      [-7, -2.4, 2.4, 7].forEach((d, i) => { const long = how === 2 ? 3 : how === 1 && i === (side > 0 ? 0 : 3) ? 9 : 15 - Math.abs(d) * 0.4; g.beginPath(); g.moveTo(x + d, y - 5); g.lineTo(x + d * 1.25 - (long === 9 ? side * 3 : 0), y - 5 - long); g.stroke(); });
+      g.beginPath(); g.moveTo(x - side * 7, y + 4); g.lineTo(x - side * (how === 2 ? 5 : 14), y - (how === 1 ? 11 : how === 2 ? 0 : 4)); g.stroke();
+    };
+    const person = () => { g.fillStyle = "#35322d"; g.beginPath(); g.roundRect(X - 58, H * 0.68, 116, H, 38); g.fill(); g.fillRect(X - 11, H * 0.55, 22, 34); g.fillStyle = "#5a5046"; ring(X, H * 0.42, 25, 31); g.fill(); };
+    const bones = () => {
+      const y = H * 0.42; g.fillStyle = "#17131f"; g.fillRect(0, 0, W, H); g.strokeStyle = "#d9d0ff"; g.lineWidth = 1.6; g.fillStyle = "rgba(190,176,255,0.22)";
+      ring(X, y - 5, 25, 25); g.fill(); g.stroke(); g.beginPath(); g.roundRect(X - 14, y + 13, 28, 20, 8); g.fill(); g.stroke(); g.fillStyle = "#17131f"; [-9, 9].forEach((d) => { ring(X + d, y, 6.5, 6); g.fill(); g.stroke(); });
+      g.beginPath(); g.moveTo(X, y + 6); g.lineTo(X - 3, y + 12); g.lineTo(X + 3, y + 12); g.closePath(); g.stroke(); for (let i = -2; i < 3; i++) { g.beginPath(); g.moveTo(X + i * 4.5, y + 18); g.lineTo(X + i * 4.5, y + 26); g.stroke(); }
+      for (let i = 0; i < 4; i++) { g.beginPath(); g.moveTo(X, y + 36 + i * 11); g.lineTo(X, y + 44 + i * 11); g.stroke(); [-1, 1].forEach((d) => { g.beginPath(); g.ellipse(X + d * 20, y + 48 + i * 11, 20, 7, 0, d > 0 ? 3.4 : 4, d > 0 ? 5.4 : 6); g.stroke(); }); }
+    };
+    const scenes = [
+      (k) => {
+        const o = ease(k / 0.42), a = [X - mix(16, 72, o), mix(H * 0.5, 26, o)], b = [X + mix(16, 72, o), mix(H * 0.55, H - 56, o)], done = k > 0.52;
+        if (done) { g.save(); g.beginPath(); g.rect(a[0], a[1], b[0] - a[0], b[1] - a[1]); g.clip(); bones(); g.restore(); }
+        g.strokeStyle = done ? "#d9d0ff" : "#57e06a"; g.lineWidth = 1.5; g.strokeRect(a[0], a[1], b[0] - a[0], b[1] - a[1]);
+        const away = ease((k - 0.62) / 0.2) * 26; hand(a[0] - 15 - away, a[1] + 16, k > 0.46 && k < 0.6 ? 1 : 0, -1); hand(b[0] + 15 + away, b[1] + 10, k > 0.46 && k < 0.6 ? 1 : 0, 1);
+      },
+      (k, t) => {
+        const o = ease(k / 0.35), y = H * 0.24, x0 = X - mix(8, 104, o), x1 = X + mix(8, 104, o), hit = k - 0.62, px = X + 60, shake = hit > 0 ? Math.exp(-hit * 9) * 11 : 0;
+        g.strokeStyle = "#f3e7c9"; g.lineWidth = 1.6; g.beginPath(); g.moveTo(x0, y); g.quadraticCurveTo(px, y + Math.sin(t / 16) * shake * 2, x1, y); g.stroke();
+        g.fillStyle = "#f3e7c9"; g.font = "10px JetBrains Mono, monospace"; g.fillText("A3", x0, y - 7);
+        if (hit > 0 && hit < 0.24) { const r = rng(11); g.strokeStyle = "#ffcf5a"; for (let i = 0; i < 16; i++) { const a = r() * 6.28, d = hit * 260 * (0.4 + r()), f = hit * hit * 700; g.beginPath(); g.moveTo(px + Math.cos(a) * d, y + Math.sin(a) * d + f); g.lineTo(px + Math.cos(a) * (d + 5), y + Math.sin(a) * (d + 5) + f); g.stroke(); } }
+        const off = ease((k - 0.4) / 0.14), dip = Math.sin(ease((k - 0.54) / 0.2) * Math.PI) * 58; hand(mix(x0, X - 96, off), mix(y + 12, H - 70, off), off > 0.1 ? 0 : 1, -1); hand(mix(x1, px, off), mix(y + 12, H - 62, off) - dip, off > 0.1 ? 0 : 1, 1);
+      },
+      (k, t) => {
+        const x = X + 88 + Math.sin(k * 7) * 8, y = H * 0.36, grow = ease(k / 0.35), ice = ease((k - 0.6) / 0.08), r = 27 * grow, w = 2.5 * (1 - ice);
+        if (k < 0.4) { g.fillStyle = "#8fd0f5"; for (let i = 0; i < 9; i++) { const p = (k * 3 + i / 9) % 1; ring(x + Math.sin(i * 2.4) * 58 * (1 - p), y + 74 * (1 - p), 2.4, 2.4); g.fill(); } }
+        const f = g.createRadialGradient(x - r * 0.35, y - r * 0.4, 1, x, y, r + 3); f.addColorStop(0, "#fff"); f.addColorStop(0.3, ice > 0.5 ? "#dcebf5" : "#79c3ee"); f.addColorStop(1, ice > 0.5 ? "#9db8ca" : "#1f6da3"); g.fillStyle = f; g.globalAlpha = 0.88; ring(x, y, r + Math.sin(t / 170) * w, r + Math.cos(t / 170) * w); g.fill(); g.globalAlpha = 1;
+        if (ice > 0.5) { g.strokeStyle = "#fff"; g.lineWidth = 1; [[-0.7, -0.2, 0.1, 0.1, 0.6, -0.5], [0.1, 0.1, -0.2, 0.8, -0.2, 0.8], [0.1, 0.1, 0.8, 0.4, 0.8, 0.4]].forEach((c) => { g.beginPath(); g.moveTo(x + c[0] * r, y + c[1] * r); g.lineTo(x + c[2] * r, y + c[3] * r); g.lineTo(x + c[4] * r, y + c[5] * r); g.stroke(); }); }
+        hand(x, H * 0.72, k > 0.58 ? 2 : 0, 1);
+      },
+      (k, t) => {
+        const y = H * 0.4, apart = ease((k - 0.32) / 0.22) - ease((k - 0.82) / 0.1), turn = t / 1500; g.strokeStyle = "#74e4ff"; g.lineWidth = 1.4; g.shadowColor = "#35c8ff"; g.shadowBlur = 9;
+        [-1, -0.4, 0.4, 1].forEach((d, n) => { const x = X + d * 74 * apart, r = [44, 34, 25, 38][n], flat = mix(1, 0.42, apart); ring(x, y, r * flat, r); g.stroke(); ring(x, y, r * 0.8 * flat, r * 0.8); g.stroke(); for (let i = 0; i < 10; i++) { const a = i * 0.628 + turn * (n % 2 ? -1 : 1); g.beginPath(); g.moveTo(x + Math.cos(a) * r * 0.8 * flat, y + Math.sin(a) * r * 0.8); g.lineTo(x + Math.cos(a) * r * flat, y + Math.sin(a) * r); g.stroke(); } });
+        g.fillStyle = "#dff8ff"; g.shadowBlur = 22; ring(X, y, 8, 8); g.fill(); g.shadowBlur = 0;
+        const fist = k > 0.26 && k < 0.92 ? 2 : 0; hand(X - 62 - apart * 62, y + 40, fist, -1); hand(X + 62 + apart * 62, y + 40, fist, 1);
+      },
+    ];
+    let t0;
+    const draw = (t) => {
+      t0 ??= t; const at = (t - t0) / SCENE, n = Math.floor(at) % scenes.length, k = at % 1, words = lines[n].split(" ").slice(0, 1 + Math.floor(k * 22)).join(" ");
+      if (said.textContent !== words) said.textContent = words;
+      g.clearRect(0, 0, W, H); person(); g.globalAlpha = Math.min(1, k * 14, (1 - k) * 14); scenes[n](Math.max(0, (k - 0.12) / 0.88), t); g.globalAlpha = 1;
+    };
+    if (reduced) { t0 = 0; draw(SCENE * 0.75); } else T.frame(draw);
+  },
   mockdrop(s, T) {
     const els = ["Nav bar", "Heading", "Card", "List row", "Toggle", "Button", "Tab bar"];
     s.innerHTML = `<div class="d-mock"><div class="mk-pal">${els.map((e) => `<i class="mono">${e}</i>`).join("")}</div><div class="mk-phone"><div class="mk-scr" id="mk-s"></div></div><i class="mk-drag mono" id="mk-d"></i></div>`;
