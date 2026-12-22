@@ -1,5 +1,5 @@
-// Showoff v3.21.0
-const VERSION = "3.21.0";
+// Showoff v3.22.0
+const VERSION = "3.22.0";
 
 /* ---------- Data ---------- */
 // One line per filter: label, and the short note shown in the About panel
@@ -86,7 +86,7 @@ const projects = [
   { id: "atar", added: "2026-12-18T03:30:00Z", source: "atar-calculator", live: { url: "https://brandonshev.github.io/atar-calculator/", label: "Open the calculator" }, cat: "web", name: "ATAR Calculator", board: "ATAR", stack: "JavaScript · UAC data", desc: "Pick your school, your subjects and your ranks, then predict your ATAR or find the ranks you need for a target. Behind the four simple steps, it models your exam, moderated assessment, HSC and scaled marks and simulates 3,000 HSC years. Built on UAC 2026 scaling data and a school's own results report, and checked against the school's real ATAR results." },
   { id: "frameworks", added: "2026-12-19T14:18:00Z", cat: "ios", name: "frameworks", board: "FRAMEWORKS", stack: "SwiftUI · SwiftData · Supabase", desc: "A salon-style art wall for the things I love: songs, albums, movies, TV, books and photos, each hung in its own gold frame with a little placard. Save from other apps with the share button, write placard notes with on-device Apple Intelligence, and share pieces with all friends or just one group, who can react with emoji. It opens by zooming into a pearl earring. Private pieces never leave the phone. In TestFlight." },
   { id: "mockdrop", added: "2026-12-20T11:09:00Z", live: { url: "https://brandonshev.github.io/mockdrop/", label: "Open Mockdrop" }, cat: "web", name: "Mockdrop", board: "MOCKDROP", stack: "React · TypeScript", desc: "A drag-and-drop designer for iPhone app screens. Drag iOS-style buttons, lists, tab bars, charts and toggles onto a phone, they snap into place, and you preview it in light or dark with the iOS 26 glass look. Export PNGs, or a prompt and zip Claude can turn into real SwiftUI or React code. Installs as a desktop app." },
-  { id: "cue", added: "2026-12-22T02:42:51Z", cat: "web", name: "cue", board: "CUE", stack: "JavaScript · MediaPipe", desc: "A video editor I talk to. I turn on my webcam, say what I want and it happens on screen while I film: captions, zooms, backgrounds, filters. Then my hands take over. I can drag out x-ray boxes, pull playable strings out of the air, bend water and freeze it, or take apart an arc reactor. Hand and face tracking runs on my Mac, and the clean recording is always kept, so any edit can be changed later." },
+  { id: "cue", added: "2026-12-22T02:42:51Z", live: { url: "https://brandonshev.github.io/cue/", label: "Open cue" }, cat: "web", name: "cue", board: "CUE", stack: "JavaScript · MediaPipe", desc: "A video editor you talk to. Turn on your webcam, say what you want and it happens on screen while you film: captions, zooms, backgrounds, filters. Then your hands take over. Drag out x-ray boxes, pull playable strings out of the air, bend water and freeze it, or take apart an arc reactor. It runs in the browser and videos are never uploaded. My Mac version adds Claude, for anything unusual you ask for." },
 ];
 
 const games = [
