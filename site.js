@@ -1,5 +1,5 @@
-// Showoff v3.19.0
-const VERSION = "3.19.0";
+// Showoff v3.20.0
+const VERSION = "3.20.0";
 
 /* ---------- Data ---------- */
 // One line per filter: label, and the short note shown in the About panel
@@ -15,7 +15,7 @@ const CATS = [
 // Featured carousel: the two newest projects (by `added`) plus these fixed picks
 const PICKS = ["frameworks", "skylar"];
 // Always shown first in the featured carousel
-const FEATURED_FIRST = "skylar";
+const FEATURED_FIRST = "frameworks";
 
 const projects = [
   { id: "scout", added: "2026-10-04T15:08:42Z", cat: "tools", name: "Scout", board: "SCOUT", stack: "Python", desc: "A paper-trading bot that scans the market, keeps to its risk limits and explains every simulated trade in plain English.", source: "scout", rec: { src: "assets/scout.mp4", poster: "assets/scout.jpg", cap: "Market mood, simulated positions and trade history in the real dashboard, using synthetic test data." } },
@@ -84,7 +84,8 @@ const projects = [
   { id: "guitarcoach", added: "2026-12-15T09:11:00Z", cat: "ios", name: "Guitar Coach", board: "GUITAR", stack: "SwiftUI · Apple Vision", desc: "An iPhone app that watches me play guitar through the front camera and flags when my form slips: a bent wrist, flat fingers or slouching. It never listens and nothing leaves the phone. The first version tests which camera angle tracks hands best. Early days." },
   { id: "pingme", added: "2026-12-16T06:23:00Z", cat: "tools", name: "ping me", board: "PING ME", stack: "Claude Code plugin · Python", desc: "Lets me walk away from Claude Code. My phone gets a Ping when a chat needs me, asks a question or finishes, with a one-line summary from Claude Haiku and an Open Claude button. I can answer a question straight from the notification, it pings for Codex too, and Patchbay switches each chat and each AI on or off." },
   { id: "atar", added: "2026-12-18T03:30:00Z", source: "atar-calculator", live: { url: "https://brandonshev.github.io/atar-calculator/", label: "Open the calculator" }, cat: "web", name: "ATAR Calculator", board: "ATAR", stack: "JavaScript · UAC data", desc: "Pick your school, your subjects and your ranks, then predict your ATAR or find the ranks you need for a target. Behind the four simple steps, it models your exam, moderated assessment, HSC and scaled marks and simulates 3,000 HSC years. Built on UAC 2026 scaling data and a school's own results report, and checked against the school's real ATAR results." },
-  { id: "frameworks", added: "2026-12-19T14:18:00Z", cat: "ios", name: "frameworks", board: "FRAMEWORKS", stack: "SwiftUI · SwiftData · Supabase", desc: "A salon-style art wall for the things I love: songs, albums, movies, TV, books and photos, each hung in its own gold frame with a little placard. Save from other apps with the share button, write placard notes with on-device Apple Intelligence, and share pieces with all friends or just one group. Private pieces never leave the phone. In TestFlight." },
+  { id: "frameworks", added: "2026-12-19T14:18:00Z", cat: "ios", name: "frameworks", board: "FRAMEWORKS", stack: "SwiftUI · SwiftData · Supabase", desc: "A salon-style art wall for the things I love: songs, albums, movies, TV, books and photos, each hung in its own gold frame with a little placard. Save from other apps with the share button, write placard notes with on-device Apple Intelligence, and share pieces with all friends or just one group, who can react with emoji. It opens by zooming into a pearl earring. Private pieces never leave the phone. In TestFlight." },
+  { id: "mockdrop", added: "2026-12-20T11:09:00Z", live: { url: "https://brandonshev.github.io/mockdrop/", label: "Open Mockdrop" }, cat: "web", name: "Mockdrop", board: "MOCKDROP", stack: "React · TypeScript", desc: "A drag-and-drop designer for iPhone app screens. Drag iOS-style buttons, lists, tab bars, charts and toggles onto a phone, they snap into place, and you preview it in light or dark with the iOS 26 glass look. Export PNGs, or a prompt and zip Claude can turn into real SwiftUI or React code. Installs as a desktop app." },
 ];
 
 const games = [
@@ -820,6 +821,25 @@ const demos = {
     };
     fr.forEach((f, idx) => { f.style.opacity = 0; T.after(120 * idx, () => (f.style.opacity = 1)); });
     T.after(900, () => { run(); T.every(2200, run); });
+  },
+
+  mockdrop(s, T) {
+    const els = ["Nav bar", "Heading", "Card", "List row", "Toggle", "Button", "Tab bar"];
+    s.innerHTML = `<div class="d-mock"><div class="mk-pal">${els.map((e) => `<i class="mono">${e}</i>`).join("")}</div><div class="mk-phone"><div class="mk-scr" id="mk-s"></div></div><i class="mk-drag mono" id="mk-d"></i></div>`;
+    const scr = $("#mk-s", s), drag = $("#mk-d", s), pal = [...s.querySelectorAll(".mk-pal i")];
+    const order = [[0, "nav", "Today"], [1, "h", "Good morning"], [2, "card", ""], [3, "row", "Water the plants"], [4, "tog", "Reminders"], [5, "btn", "Add task"], [6, "tab", ""]];
+    const run = () => {
+      scr.innerHTML = ""; scr.classList.toggle("dark");
+      order.forEach(([pi, kind, txt], i) => T.after(300 + i * 650, () => {
+        const src = pal[pi]; src.classList.add("on");
+        drag.textContent = els[pi]; drag.className = "mk-drag mono go";
+        T.after(380, () => {
+          src.classList.remove("on"); drag.className = "mk-drag mono";
+          scr.insertAdjacentHTML("beforeend", `<div class="mk-el ${kind}">${kind === "tog" ? `<span>${txt}</span><b></b>` : kind === "tab" ? "<span>●</span><span>○</span><span>○</span>" : txt}</div>`);
+        });
+      }));
+    };
+    run(); T.every(5600, run);
   },
 
   whopclipper(s, T) {
