@@ -1,5 +1,5 @@
-// Showoff v3.22.0
-const VERSION = "3.22.0";
+// Showoff v3.23.0
+const VERSION = "3.23.0";
 
 /* ---------- Data ---------- */
 // One line per filter: label, and the short note shown in the About panel
